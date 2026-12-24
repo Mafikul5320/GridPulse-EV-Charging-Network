@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GridPulse — Dhaka EV Network Operations Command Center
 
-## Getting Started
+Operational analytics dashboard and 3D spatial digital twin for monitoring 40 EV charging stations (172 chargers) across 8 Dhaka hubs using `public/data/gridpulse-data.json`.
 
-First, run the development server:
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router, React 19, TypeScript)
+- **Styling**: Tailwind CSS v4 with Dark & Light theme CSS tokens
+- **3D Mapping**: MapLibre GL JS (CARTO Dark Matter / Voyager basemaps + raster fallback) with a 2D high-DPI crystal prism canvas overlay
+- **Icons**: Lucide React
+
+## Local Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification & Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm lint
+pnpm build
+pnpm start
+```
 
-## Learn More
+## Key Operational Views
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Executive KPI Strip**: Gross Revenue (BDT), Energy Delivered (kWh), Charging Sessions, and Network Availability with real Week-over-Week deltas.
+- **Incident Triage Queue**: Ranked by Urgency Score (`0–100`) with Urgent/Warning/All filters and a live Technician Tickets dispatch log.
+- **Dhaka 3D Digital Twin**: Interactive 3D station prisms mapped by real `lat`/`lng` coordinates with heat overlay, critical grid energy arcs, fullscreen toggle (`F` / `Esc`), and HUD inspection card.
+- **Demand & Capacity Analytics**: 7×24 Day × Hour session heatmap, auto-scaled Week-over-Week performance spline, and ranked Capacity Utilization bars by Dhaka area.
+- **Data Hygiene & Station Drill-Down**: URL-synced `?station=ST-XXX` detail drawer and an Anomaly Inspector modal to toggle anomaly exclusion live.
